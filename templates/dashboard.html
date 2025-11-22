@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .header {
+            background: #222;
+            padding: 20px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            margin-top: 40px;
+        }
+
+        .welcome-text {
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: block;
+            width: 250px;
+            margin: 12px auto;
+            padding: 14px;
+            font-size: 18px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #555;
+        }
+
+        .logout-btn {
+            background: #c0392b;
+        }
+
+        .logout-btn:hover {
+            background: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">Dashboard</div>
+
+    <div class="container">
+        <div class="welcome-text">
+            Welcome, <strong>{{ fullname }}</strong>!
+        </div>
+
+        <a href="{{ url_for('index') }}" class="btn">🏠 Go to Home Page</a>
+        <a href="{{ url_for('book_form') }}" class="btn">📅 Book an Appointment</a>
+        <a href="#" class="btn">👤 View Profile (coming soon)</a>
+
+        <a href="{{ url_for('logout') }}" class="btn logout-btn">🚪 Logout</a>
+    </div>
+
+</body>
+</html>
